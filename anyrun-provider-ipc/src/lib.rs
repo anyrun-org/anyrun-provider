@@ -1,6 +1,6 @@
 use std::io;
 
-use anyrun_interface::{HandleResult, Match, PluginInfo, abi_stable::std_types::RVec};
+use anyrun_interface::{HandleResult, Match, PluginInfo, Selection, abi_stable::std_types::RVec};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use tokio::{
     io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
@@ -26,7 +26,7 @@ pub enum Request {
     /// Handle a selection using a plugin
     Handle {
         plugin: PluginInfo,
-        selection: Match,
+        selection: Selection,
     },
     /// Close the provider
     Quit,
